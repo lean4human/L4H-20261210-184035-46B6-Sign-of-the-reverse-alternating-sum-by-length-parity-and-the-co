@@ -13,7 +13,7 @@ native_check_keep_seconds: 0
 portable_guides: false
 project_guide: ''
 release_plan: {}
-repository: the-omega-institute/lean4human-prover-template
+repository: lean4human/L4H-20261210-184035-46B6-Sign-of-the-reverse-alternating-sum-by-length-parity-and-the-co
 strict_host_adapters: {}
 tool_install_channels: pinned
 tool_versions: {}
