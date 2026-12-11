@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-184035-46B6-Sign-of-the-reverse-alternating-sum-by-length-parity-and-the-co",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For a partition $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_k>0)$ let $R(\\lambda)=\\sum_{i=1}^k(-1)^{k-i}\\lambda_i$ (reverse-alternating sum, $R(\\varnothing)=0$). Let $O(m),E(m)$ be the numbers of partitions of $m$ with an odd/even number of parts (the empty partition is even), $p=O+E$, $C(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)\\ge0\\}$, $N(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)<0\\}$, and $o(\\lambda')$ the number of odd parts of the conjugate partition. Then for every partition $\\lambda$ of length $k$: (i) $k$ odd implies $R(\\lambda)>0$; (ii) $k$ even implies $R(\\lambda)\\le0$, with equality iff $\\lambda_{2i-1}=\\lambda_{2i}$ for all $i\\le k/2$; (iii) if $k>0$ then $R(\\lambda)=(-1)^{k-1}o(\\lambda')$. Consequently, for all $m$, $C(m)=O(m)+[m\\text{ even}]\\,p(m/2)$ and $N(m)=E(m)-[m\\text{ even}]\\,p(m/2)$.",
+          "title": "Sign of the reverse-alternating sum by length parity, and the count identities",
+          "value": "The sign of $R$ is the engine behind every comparison in the paper (OEIS A344607, A344608, A344611): it converts questions about $R\\ge0$ into questions about length parity.\n\nThe proof pairs parts to read off the sign of $R$ from the length parity, and uses conjugation to express $|R|$ as the number of odd parts of the conjugate. Partitions with $R=0$ are exactly the even-length ones with equal adjacent pairs, counted by $p(m/2)$, which gives the count identities."
+        },
+        "zh": {
+          "statement": "对分拆 $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_k>0)$,记 $R(\\lambda)=\\sum_{i=1}^k(-1)^{k-i}\\lambda_i$(逆交错和,$R(\\varnothing)=0$)。设 $O(m),E(m)$ 分别为 $m$ 的奇数个部分/偶数个部分的分拆个数(空分拆算偶),$p=O+E$,$C(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)\\ge0\\}$,$N(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)<0\\}$,$o(\\lambda')$ 为共轭分拆中奇数部分的个数。则对长度为 $k$ 的任意分拆 $\\lambda$:(i) $k$ 为奇数时 $R(\\lambda)>0$;(ii) $k$ 为偶数时 $R(\\lambda)\\le0$,且等号成立当且仅当对所有 $i\\le k/2$ 有 $\\lambda_{2i-1}=\\lambda_{2i}$;(iii) 若 $k>0$,则 $R(\\lambda)=(-1)^{k-1}o(\\lambda')$。因此对所有 $m$,$C(m)=O(m)+[m\\text{ 为偶}]\\,p(m/2)$,$N(m)=E(m)-[m\\text{ 为偶}]\\,p(m/2)$。",
+          "title": "逆交错和的符号与长度奇偶性及计数恒等式",
+          "value": "$R$ 的符号是本文所有比较(OEIS A344607、A344608、A344611)的核心:它把 $R\\ge0$ 的问题转化为长度奇偶性的问题。\n\n证明通过对部分配对,由长度奇偶性确定 $R$ 的符号,并利用共轭把 $|R|$ 表示为共轭分拆中奇数部分的个数。$R=0$ 的分拆恰为相邻两两相等的偶长度分拆,个数为 $p(m/2)$,由此得到计数恒等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 76–87",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang (this paper).",
+        "revision": "6af6bf0426bf6ea24850d5922c4082b7660d1593",
+        "sha256": "05fa2de4aff88c364f5ae1086c1f577fbdc06a42f29a3cc32cc6e424566728b5"
+      },
+      "state": "preparing",
+      "target_digest": "0759893c5cc68d846af44015612669145048b17fe78dc020d3d7686ce1a1240e"
+    }
+  }
 }
