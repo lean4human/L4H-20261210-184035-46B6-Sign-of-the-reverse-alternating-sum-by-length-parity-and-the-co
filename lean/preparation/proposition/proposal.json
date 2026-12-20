@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a partition $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_k>0)$ let $R(\\lambda)=\\sum_{i=1}^k(-1)^{k-i}\\lambda_i$ (reverse-alternating sum, $R(\\varnothing)=0$). Let $O(m),E(m)$ be the numbers of partitions of $m$ with an odd/even number of parts (the empty partition is even), $p=O+E$, $C(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)\\ge0\\}$, $N(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)<0\\}$, and $o(\\lambda')$ the number of odd parts of the conjugate partition. Then for every partition $\\lambda$ of length $k$: (i) $k$ odd implies $R(\\lambda)>0$; (ii) $k$ even implies $R(\\lambda)\\le0$, with equality iff $\\lambda_{2i-1}=\\lambda_{2i}$ for all $i\\le k/2$; (iii) if $k>0$ then $R(\\lambda)=(-1)^{k-1}o(\\lambda')$. Consequently, for all $m$, $C(m)=O(m)+[m\\text{ even}]\\,p(m/2)$ and $N(m)=E(m)-[m\\text{ even}]\\,p(m/2)$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Section 1: the parts lambda_1 >= lambda_2 >= ... >= lambda_k of a partition,\n-- listed in nonincreasing order.\ndef sortedParts {m : ℕ} (p : Nat.Partition m) : List ℕ := p.parts.sort (· ≥ ·)\n\n-- Section 1: reverse-alternating sum R = sum_{i=1}^k (-1)^(k-i) lambda_i of a finite\n-- sequence (R(empty) = 0); the 0-based index i corresponds to i+1, so the exponent\n-- k-(i+1) is k-1-i.\ndef revAltSum (l : List ℕ) : ℤ :=\n  ∑ i : Fin l.length, (-1 : ℤ) ^ (l.length - 1 - (i : ℕ)) * (l.get i : ℤ)\n\n-- R(lambda) for a partition.\ndef R {m : ℕ} (p : Nat.Partition m) : ℤ := revAltSum (sortedParts p)\n\n-- Section 1: C(m) = number of lambda |- m with R(lambda) >= 0.\ndef countC (m : ℕ) : ℕ := (Finset.univ.filter (fun p : Nat.Partition m => 0 ≤ R p)).card\n\n-- Section 1: N(m) = number of lambda |- m with R(lambda) < 0.\ndef countN (m : ℕ) : ℕ := (Finset.univ.filter (fun p : Nat.Partition m => R p < 0)).card\n\n-- Section 1: O(m), partitions of m of odd length.\ndef countO (m : ℕ) : ℕ :=\n  (Finset.univ.filter (fun p : Nat.Partition m => Odd p.parts.card)).card\n\n-- Section 1: E(m), partitions of m of even length (the empty partition counts).\ndef countE (m : ℕ) : ℕ :=\n  (Finset.univ.filter (fun p : Nat.Partition m => Even p.parts.card)).card\n\n-- Section 1: p(m), the number of partitions of m.\ndef numPart (m : ℕ) : ℕ := Fintype.card (Nat.Partition m)\n\n-- Lemma 1: o(lambda'), the number of odd parts of the conjugate partition. The parts\n-- of lambda' are the column heights (number of i with lambda_i >= j) for 1 <= j <= lambda_1.\ndef conjOddParts {m : ℕ} (p : Nat.Partition m) : ℕ :=\n  ((Finset.Icc 1 p.parts.sup).filter\n    (fun j => Odd (p.parts.filter (fun x => j ≤ x)).card)).card\n\ndef wishpool_target_prop : Prop :=\n  (∀ (m : ℕ) (p : Nat.Partition m),\n    (Odd (sortedParts p).length → 0 < R p) ∧\n    (Even (sortedParts p).length →\n      R p ≤ 0 ∧\n      (R p = 0 ↔ ∀ i : ℕ, 2 * i + 1 < (sortedParts p).length →\n        (sortedParts p).getD (2 * i) 0 = (sortedParts p).getD (2 * i + 1) 0)) ∧\n    (0 < (sortedParts p).length →\n      R p = (-1 : ℤ) ^ ((sortedParts p).length - 1) * (conjOddParts p : ℤ))) ∧\n  (∀ m : ℕ,\n    (countC m : ℤ) = (countO m : ℤ) + (if Even m then (numPart (m / 2) : ℤ) else 0) ∧\n    (countN m : ℤ) = (countE m : ℤ) - (if Even m then (numPart (m / 2) : ℤ) else 0))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-6af6bf0426bf6ea24850d5922c4082b7660d1593",
+  "reading": {
+    "en": {
+      "contribution": "Pairing adjacent parts determines the sign from the parity of the length. Conjugation identifies its absolute value with the number of odd parts of the conjugate partition. The zero cases are exactly partitions of even length whose adjacent pairs are equal, counted by partitions of half the weight, yielding the count identities.",
+      "credit": "Haobo Ma and Wenlin Zhang (this paper).",
+      "motivation": "The sign of the reverse-alternating sum drives the comparisons among the partition counts in OEIS A344607, A344608 and A344611, by relating nonnegativity to the parity of the number of parts.",
+      "statement": "For a partition $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_k>0)$ let $R(\\lambda)=\\sum_{i=1}^k(-1)^{k-i}\\lambda_i$ (reverse-alternating sum, $R(\\varnothing)=0$). Let $O(m),E(m)$ be the numbers of partitions of $m$ with an odd/even number of parts (the empty partition is even), $p=O+E$, $C(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)\\ge0\\}$, $N(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)<0\\}$, and $o(\\lambda')$ the number of odd parts of the conjugate partition. Then for every partition $\\lambda$ of length $k$: (i) $k$ odd implies $R(\\lambda)>0$; (ii) $k$ even implies $R(\\lambda)\\le0$, with equality iff $\\lambda_{2i-1}=\\lambda_{2i}$ for all $i\\le k/2$; (iii) if $k>0$ then $R(\\lambda)=(-1)^{k-1}o(\\lambda')$. Consequently, for all $m$, $C(m)=O(m)+[m\\text{ even}]\\,p(m/2)$ and $N(m)=E(m)-[m\\text{ even}]\\,p(m/2)$.",
+      "title": "Sign of the reverse-alternating sum by length parity, and the count identities"
+    },
+    "zh": {
+      "contribution": "证明通过将相邻部分配对，按长度奇偶性确定逆交错和的符号；再利用共轭，把其绝对值表示为共轭分拆中奇数部分的个数。取零的情形恰为相邻部分两两相等的偶长度分拆，由总重量一半的分拆计数，从而得到各计数恒等式。",
+      "credit": "Haobo Ma 与 Wenlin Zhang(本文)。",
+      "motivation": "逆交错和的符号是本文比较 OEIS A344607、A344608 和 A344611 各分拆计数的核心，它将非负性问题与部分个数的奇偶性联系起来。",
+      "statement": "对分拆 $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_k>0)$,记 $R(\\lambda)=\\sum_{i=1}^k(-1)^{k-i}\\lambda_i$(逆交错和,$R(\\varnothing)=0$)。设 $O(m),E(m)$ 分别为 $m$ 的奇数个部分/偶数个部分的分拆个数(空分拆算偶),$p=O+E$,$C(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)\\ge0\\}$,$N(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)<0\\}$,$o(\\lambda')$ 为共轭分拆中奇数部分的个数。则对长度为 $k$ 的任意分拆 $\\lambda$:(i) $k$ 为奇数时 $R(\\lambda)>0$;(ii) $k$ 为偶数时 $R(\\lambda)\\le0$,且等号成立当且仅当对所有 $i\\le k/2$ 有 $\\lambda_{2i-1}=\\lambda_{2i}$;(iii) 若 $k>0$,则 $R(\\lambda)=(-1)^{k-1}o(\\lambda')$。因此对所有 $m$,$C(m)=O(m)+[m\\text{ 为偶}]\\,p(m/2)$,$N(m)=E(m)-[m\\text{ 为偶}]\\,p(m/2)$。",
+      "title": "逆交错和的符号与长度奇偶性及计数恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-184035-46B6-Sign-of-the-reverse-alternating-sum-by-length-parity-and-the-co",
+  "review_scope": {
+    "boundary_cases": "The empty partition ($m=0$, $k=0$) is even with $R=0$ and the pairing condition holds vacuously; it is counted by $C(0)$ and $p(0)=1$. The conjugate formula excludes $k=0$.",
+    "correspondence": {
+      "conclusion": "(i) $k$ odd $\\Rightarrow R(\\lambda)>0$; (ii) $k$ even $\\Rightarrow R(\\lambda)\\le0$, and $R(\\lambda)=0$ iff $\\lambda_{2i-1}=\\lambda_{2i}$ for all $i\\le k/2$; (iii) $k>0\\Rightarrow R(\\lambda)=(-1)^{k-1}o(\\lambda')$; (iv) $C(m)=O(m)+[m\\text{ even}]p(m/2)$ and $N(m)=E(m)-[m\\text{ even}]p(m/2)$.",
+      "correspondence": "sortedParts sorts the Nat.Partition multiset by (· ≥ ·), and revAltSum uses exponent length-1-i for 0-based i, which is the source's R(λ)=Σ_{i=1}^k (-1)^{k-i}λ_i with R(∅)=0. The pairing condition λ_{2i-1}=λ_{2i} becomes getD (2i) = getD (2i+1) for 2i+1<k, which is the correct 0-based shift with indices in range. conjOddParts counts j∈[1,λ_1] with an odd column height #{x ≥ j}, which is o(λ'). The count identities use the exact Nat division m/2 under Even m and are stated in ℤ, so the N identity has no truncated subtraction. All four parts of Lemma 1 are present with the source's hypotheses (k odd, k even, k>0).",
+      "definitions": "A partition $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_k)$ of $m$ has positive parts; $k=\\ell(\\lambda)$. Reverse-alternating sum $R(\\lambda)=\\sum_{i=1}^k(-1)^{k-i}\\lambda_i$, $R(\\varnothing)=0$. $O(m)$, $E(m)$: partitions of $m$ of odd/even length (empty partition has even length); $p(m)=O(m)+E(m)$. $C(m)=\\#\\{\\lambda\\vdash m: R(\\lambda)\\ge0\\}$, $N(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)<0\\}$. $o(\\lambda')$ is the number of odd parts of the conjugate partition, whose parts are the column heights $\\lambda'_j=\\#\\{i:\\lambda_i\\ge j\\}$, $1\\le j\\le\\lambda_1$.",
+      "hypotheses": "None beyond $\\lambda$ being a partition; the conjugate formula assumes $k>0$.",
+      "reviewer": "site-review-YThNL-y84NbMwVHgypYBdlf9ILWTH-KtsI60qzmMYLY",
+      "scope": "Original curated target direct-9baea84a51d1d9724e337cc9 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For a partition $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_k>0)$ let $R(\\lambda)=\\sum_{i=1}^k(-1)^{k-i}\\lambda_i$ (reverse-alternating sum, $R(\\varnothing)=0$). Let $O(m),E(m)$ be the numbers of partitions of $m$ with an odd/even number of parts (the empty partition is even), $p=O+E$, $C(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)\\ge0\\}$, $N(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)<0\\}$, and $o(\\lambda')$ the number of odd parts of the conjugate partition. Then for every partition $\\lambda$ of length $k$: (i) $k$ odd implies $R(\\lambda)>0$; (ii) $k$ even implies $R(\\lambda)\\le0$, with equality iff $\\lambda_{2i-1}=\\lambda_{2i}$ for all $i\\le k/2$; (iii) if $k>0$ then $R(\\lambda)=(-1)^{k-1}o(\\lambda')$. Consequently, for all $m$, $C(m)=O(m)+[m\\text{ even}]\\,p(m/2)$ and $N(m)=E(m)-[m\\text{ even}]\\,p(m/2)$."
+    },
+    "dependencies": "Elementary; conjugation of Ferrers diagrams.",
+    "domains": "$m\\in\\mathbb N$; $\\lambda$ ranges over partitions of $m$; indices $i$ with $1\\le 2i\\le k$.",
+    "nonvacuity": "Every $m$ has partitions of both parities for $m\\ge2$; e.g. $(2)$ has $R=2$, $(1,1)$ has $R=0$, $(2,1)$ has $R=-1$ (proof of Proposition 5).",
+    "preparer": "site-publication-6af6bf0426bf6ea24850d5922c4082b7660d1593",
+    "reviewer": "site-review-YThNL-y84NbMwVHgypYBdlf9ILWTH-KtsI60qzmMYLY",
+    "source_sha256": "05fa2de4aff88c364f5ae1086c1f577fbdc06a42f29a3cc32cc6e424566728b5",
+    "target_digest": "0759893c5cc68d846af44015612669145048b17fe78dc020d3d7686ce1a1240e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 76–87",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang (this paper).",
+    "revision": "6af6bf0426bf6ea24850d5922c4082b7660d1593",
+    "sha256": "05fa2de4aff88c364f5ae1086c1f577fbdc06a42f29a3cc32cc6e424566728b5"
+  },
+  "source_digest": "05fa2de4aff88c364f5ae1086c1f577fbdc06a42f29a3cc32cc6e424566728b5",
+  "sources": {
+    "README.md": {
+      "sha256": "05fa2de4aff88c364f5ae1086c1f577fbdc06a42f29a3cc32cc6e424566728b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Section 1: the parts lambda_1 >= lambda_2 >= ... >= lambda_k of a partition,\n-- listed in nonincreasing order.\ndef sortedParts {m : ℕ} (p : Nat.Partition m) : List ℕ := p.parts.sort (· ≥ ·)\n\n-- Section 1: reverse-alternating sum R = sum_{i=1}^k (-1)^(k-i) lambda_i of a finite\n-- sequence (R(empty) = 0); the 0-based index i corresponds to i+1, so the exponent\n-- k-(i+1) is k-1-i.\ndef revAltSum (l : List ℕ) : ℤ :=\n  ∑ i : Fin l.length, (-1 : ℤ) ^ (l.length - 1 - (i : ℕ)) * (l.get i : ℤ)\n\n-- R(lambda) for a partition.\ndef R {m : ℕ} (p : Nat.Partition m) : ℤ := revAltSum (sortedParts p)\n\n-- Section 1: C(m) = number of lambda |- m with R(lambda) >= 0.\ndef countC (m : ℕ) : ℕ := (Finset.univ.filter (fun p : Nat.Partition m => 0 ≤ R p)).card\n\n-- Section 1: N(m) = number of lambda |- m with R(lambda) < 0.\ndef countN (m : ℕ) : ℕ := (Finset.univ.filter (fun p : Nat.Partition m => R p < 0)).card\n\n-- Section 1: O(m), partitions of m of odd length.\ndef countO (m : ℕ) : ℕ :=\n  (Finset.univ.filter (fun p : Nat.Partition m => Odd p.parts.card)).card\n\n-- Section 1: E(m), partitions of m of even length (the empty partition counts).\ndef countE (m : ℕ) : ℕ :=\n  (Finset.univ.filter (fun p : Nat.Partition m => Even p.parts.card)).card\n\n-- Section 1: p(m), the number of partitions of m.\ndef numPart (m : ℕ) : ℕ := Fintype.card (Nat.Partition m)\n\n-- Lemma 1: o(lambda'), the number of odd parts of the conjugate partition. The parts\n-- of lambda' are the column heights (number of i with lambda_i >= j) for 1 <= j <= lambda_1.\ndef conjOddParts {m : ℕ} (p : Nat.Partition m) : ℕ :=\n  ((Finset.Icc 1 p.parts.sup).filter\n    (fun j => Odd (p.parts.filter (fun x => j ≤ x)).card)).card\n\ndef wishpool_target_prop : Prop :=\n  (∀ (m : ℕ) (p : Nat.Partition m),\n    (Odd (sortedParts p).length → 0 < R p) ∧\n    (Even (sortedParts p).length →\n      R p ≤ 0 ∧\n      (R p = 0 ↔ ∀ i : ℕ, 2 * i + 1 < (sortedParts p).length →\n        (sortedParts p).getD (2 * i) 0 = (sortedParts p).getD (2 * i + 1) 0)) ∧\n    (0 < (sortedParts p).length →\n      R p = (-1 : ℤ) ^ ((sortedParts p).length - 1) * (conjOddParts p : ℤ))) ∧\n  (∀ m : ℕ,\n    (countC m : ℤ) = (countO m : ℤ) + (if Even m then (numPart (m / 2) : ℤ) else 0) ∧\n    (countN m : ℤ) = (countE m : ℤ) - (if Even m then (numPart (m / 2) : ℤ) else 0))\n",
+    "state": "preparing",
+    "target_digest": "0759893c5cc68d846af44015612669145048b17fe78dc020d3d7686ce1a1240e"
+  },
+  "target_id": "proposition"
+}
