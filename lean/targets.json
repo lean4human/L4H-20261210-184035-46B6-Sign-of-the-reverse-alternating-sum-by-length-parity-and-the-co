@@ -24,6 +24,30 @@
           "value": "$R$ 的符号是本文所有比较(OEIS A344607、A344608、A344611)的核心:它把 $R\\ge0$ 的问题转化为长度奇偶性的问题。\n\n证明通过对部分配对,由长度奇偶性确定 $R$ 的符号,并利用共轭把 $|R|$ 表示为共轭分拆中奇数部分的个数。$R=0$ 的分拆恰为相邻两两相等的偶长度分拆,个数为 $p(m/2)$,由此得到计数恒等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partition ($m=0$, $k=0$) is even with $R=0$ and the pairing condition holds vacuously; it is counted by $C(0)$ and $p(0)=1$. The conjugate formula excludes $k=0$.",
+        "correspondence": {
+          "conclusion": "(i) $k$ odd $\\Rightarrow R(\\lambda)>0$; (ii) $k$ even $\\Rightarrow R(\\lambda)\\le0$, and $R(\\lambda)=0$ iff $\\lambda_{2i-1}=\\lambda_{2i}$ for all $i\\le k/2$; (iii) $k>0\\Rightarrow R(\\lambda)=(-1)^{k-1}o(\\lambda')$; (iv) $C(m)=O(m)+[m\\text{ even}]p(m/2)$ and $N(m)=E(m)-[m\\text{ even}]p(m/2)$.",
+          "correspondence": "sortedParts sorts the Nat.Partition multiset by (· ≥ ·), and revAltSum uses exponent length-1-i for 0-based i, which is the source's R(λ)=Σ_{i=1}^k (-1)^{k-i}λ_i with R(∅)=0. The pairing condition λ_{2i-1}=λ_{2i} becomes getD (2i) = getD (2i+1) for 2i+1<k, which is the correct 0-based shift with indices in range. conjOddParts counts j∈[1,λ_1] with an odd column height #{x ≥ j}, which is o(λ'). The count identities use the exact Nat division m/2 under Even m and are stated in ℤ, so the N identity has no truncated subtraction. All four parts of Lemma 1 are present with the source's hypotheses (k odd, k even, k>0).",
+          "definitions": "A partition $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_k)$ of $m$ has positive parts; $k=\\ell(\\lambda)$. Reverse-alternating sum $R(\\lambda)=\\sum_{i=1}^k(-1)^{k-i}\\lambda_i$, $R(\\varnothing)=0$. $O(m)$, $E(m)$: partitions of $m$ of odd/even length (empty partition has even length); $p(m)=O(m)+E(m)$. $C(m)=\\#\\{\\lambda\\vdash m: R(\\lambda)\\ge0\\}$, $N(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)<0\\}$. $o(\\lambda')$ is the number of odd parts of the conjugate partition, whose parts are the column heights $\\lambda'_j=\\#\\{i:\\lambda_i\\ge j\\}$, $1\\le j\\le\\lambda_1$.",
+          "hypotheses": "None beyond $\\lambda$ being a partition; the conjugate formula assumes $k>0$.",
+          "reviewer": "site-review-YThNL-y84NbMwVHgypYBdlf9ILWTH-KtsI60qzmMYLY",
+          "scope": "Original curated target direct-9baea84a51d1d9724e337cc9 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For a partition $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_k>0)$ let $R(\\lambda)=\\sum_{i=1}^k(-1)^{k-i}\\lambda_i$ (reverse-alternating sum, $R(\\varnothing)=0$). Let $O(m),E(m)$ be the numbers of partitions of $m$ with an odd/even number of parts (the empty partition is even), $p=O+E$, $C(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)\\ge0\\}$, $N(m)=\\#\\{\\lambda\\vdash m:R(\\lambda)<0\\}$, and $o(\\lambda')$ the number of odd parts of the conjugate partition. Then for every partition $\\lambda$ of length $k$: (i) $k$ odd implies $R(\\lambda)>0$; (ii) $k$ even implies $R(\\lambda)\\le0$, with equality iff $\\lambda_{2i-1}=\\lambda_{2i}$ for all $i\\le k/2$; (iii) if $k>0$ then $R(\\lambda)=(-1)^{k-1}o(\\lambda')$. Consequently, for all $m$, $C(m)=O(m)+[m\\text{ even}]\\,p(m/2)$ and $N(m)=E(m)-[m\\text{ even}]\\,p(m/2)$."
+        },
+        "dependencies": "Elementary; conjugation of Ferrers diagrams.",
+        "domains": "$m\\in\\mathbb N$; $\\lambda$ ranges over partitions of $m$; indices $i$ with $1\\le 2i\\le k$.",
+        "evidence": {
+          "audit_sha256": "612b394f78e9d324be9b6948928aa6b1d184d7269da16538723f90b967b6bd4e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "365b545d9ec064945a48a95c03b00c42a9ee9869023a584863b10705070fc1e2"
+        },
+        "nonvacuity": "Every $m$ has partitions of both parities for $m\\ge2$; e.g. $(2)$ has $R=2$, $(1,1)$ has $R=0$, $(2,1)$ has $R=-1$ (proof of Proposition 5).",
+        "preparer": "site-publication-6af6bf0426bf6ea24850d5922c4082b7660d1593",
+        "reviewer": "site-review-YThNL-y84NbMwVHgypYBdlf9ILWTH-KtsI60qzmMYLY",
+        "source_sha256": "05fa2de4aff88c364f5ae1086c1f577fbdc06a42f29a3cc32cc6e424566728b5",
+        "target_digest": "0759893c5cc68d846af44015612669145048b17fe78dc020d3d7686ce1a1240e"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "6af6bf0426bf6ea24850d5922c4082b7660d1593",
         "sha256": "05fa2de4aff88c364f5ae1086c1f577fbdc06a42f29a3cc32cc6e424566728b5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0759893c5cc68d846af44015612669145048b17fe78dc020d3d7686ce1a1240e"
     }
   }
